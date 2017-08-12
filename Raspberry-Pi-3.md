@@ -9,23 +9,24 @@
 6. Review your selections and click 'Flash!' to begin writing data to the SD card.
 
 * From linux
-1. Download the image
+1. Download the image, open a console and write
 
 `
 $ wget https://downloads.raspberrypi.org/raspbian_lite_latest
 `
-
+2. [...]
 
 ### Change some files inside the card
 
-1. Put inside the root sdcard an empty file with filename ssh
+1. To enable ssh access put inside the root sdcard an empty file with filename ssh
 
-### Put inside an UNIX file called wpa_supplicant.conf with the wireless network info to connect
-network={
-    ssid="TheWIFISSIDNAME"
-    psk="thepassword"
-    key_mgmt=WPA-PSK
-}
+2. To connect the raspberry pi to the wireless network put inside an UNIX file called **wpa_supplicant.conf** with the wireless network info to connect:
+
+    network={
+        ssid="TheWIFISSIDNAME"
+        psk="thepassword"
+        key_mgmt=WPA-PSK
+     }
 
 ### Running process
 
