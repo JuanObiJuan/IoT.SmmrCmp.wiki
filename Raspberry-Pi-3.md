@@ -10,7 +10,7 @@
 
 * From linux
 1. Download the immage
-=== $ wget https://downloads.raspberrypi.org/raspbian_lite_latest ===
+`$ wget https://downloads.raspberrypi.org/raspbian_lite_latest`
 
 
 ### Change some files inside the card
