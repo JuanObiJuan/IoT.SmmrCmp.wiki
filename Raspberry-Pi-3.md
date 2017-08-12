@@ -11,33 +11,35 @@
 * From linux
 1. Download the image, open a console and write
 
-`
-$ wget https://downloads.raspberrypi.org/raspbian_lite_latest
-`
-2. [...]
+    `
+    $ wget https://downloads.raspberrypi.org/raspbian_lite_latest
+    `
 
-### Change some files inside the card
+2. Flash the image to the sd card
+
+# Change some files inside the card before start
 
 1. To enable ssh access put inside the root sdcard an empty file with filename ssh
 
 2. To connect the raspberry pi to the wireless network put inside an UNIX file called **wpa_supplicant.conf** with the wireless network info to connect:
 
-    network={
-        ssid="TheWIFISSIDNAME"
-        psk="thepassword"
-        key_mgmt=WPA-PSK
-     }
+`    network={`
+        `ssid="TheWIFISSIDNAME"`
+        `psk="thepassword"`
+        `key_mgmt=WPA-PSK`
+     `}`
 
-### Running process
+# Connect to the pi
+1. Insert the card
+2. Power the board
+3. Wait a bit an ssh to the board
+`ssh pi@192.168.X.X`
+4. Check you are in a raspberry 3 board
+`pi$ uname -m`
+`arm7l`
 
-sudo ps -a
+### Update apt-get and install some tools
 
-### Provessor achiechture
-
-uname -m
-
-
-`### Update apt-get and install some tools`
 sudo apt-get update
 sudo apt-get install ssh git vim screen
 
