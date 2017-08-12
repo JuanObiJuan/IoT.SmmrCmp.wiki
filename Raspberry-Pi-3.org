@@ -78,8 +78,8 @@ mkdir myProject
 cd myProject
 npm install web3
 vim SmartToken.js
-
-`pragma solidity ^0.4.0;
+======
+pragma solidity ^0.4.0;
 
 contract SmartToken {
     mapping(address => uint) tokens;
@@ -108,4 +108,4 @@ contract SmartToken {
         return tokens[recipient];
     }
 }
-`
+
