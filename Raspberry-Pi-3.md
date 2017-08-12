@@ -1,4 +1,4 @@
-### System for this help is Raspbian Lite
+### System for this help is Raspbian Jessie Lite
 wget https://downloads.raspberrypi.org/raspbian_lite_latest
 and flash the image to a SD card
 
@@ -68,3 +68,7 @@ module.exports = {
       gas: 4612388 // Gas limit used for deploys
   }
 }
+
+### run geth
+
+geth --fast --rinkeby --rpc --rpcapi db,eth,net,web3,personal --unlock="0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
