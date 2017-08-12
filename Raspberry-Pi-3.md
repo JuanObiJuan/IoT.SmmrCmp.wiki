@@ -1,8 +1,21 @@
-### System for this help is Raspbian Jessie Lite
-wget https://downloads.raspberrypi.org/raspbian_lite_latest
-and flash the image to a SD card
+# Flash Raspbian Jessie Lite in to a SD Card
 
-### Put inside the root sdcard an empty file with filename ssh
+* From windows
+1. Download and Install [Etcher](https://etcher.io/).
+2. Download Raspbian Jessie Lite from [here](https://downloads.raspberrypi.org/raspbian_lite_latest)
+3. Connect an SD card reader with the SD card inside.
+4. Open Etcher and select from your hard drive the Raspberry Pi .img or  .zip file you wish to write to the SD card.
+5. Select the SD card you wish to write your image to.
+6. Review your selections and click 'Flash!' to begin writing data to the SD card.
+
+* From linux
+1. Download the immage
+=== $ wget https://downloads.raspberrypi.org/raspbian_lite_latest ===
+
+
+### Change some files inside the card
+
+1. Put inside the root sdcard an empty file with filename ssh
 
 ### Put inside an UNIX file called wpa_supplicant.conf with the wireless network info to connect
 network={
