@@ -78,7 +78,7 @@ mkdir myProject
 cd myProject
 npm install web3
 vim SmartToken.js
-======
+===
 pragma solidity ^0.4.0;
 
 contract SmartToken {
@@ -109,3 +109,4 @@ contract SmartToken {
     }
 }
 
+===
