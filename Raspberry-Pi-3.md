@@ -47,15 +47,42 @@ sudo apt-get install ssh git vim screen
 sudo systemctl enable ssh
 sudo systemctl start ssh
 
-### Geth
+### Install Geth
 
-wget https://gethstore.blob.core.windows.net/builds/geth-alltools-linux-arm7-1.6.7-ab5646c5.tar.gz
-tar -zxvf geth-...
-cd geth..
-sudo cp geth /usr/local/bin
-screen
-geth --fast --rinkeby --networkid 4 --rpc
-CTRL+A then "d" to detach and screen -r <pid> to recover
+`wget https://gethstore.blob.core.windows.net/builds/geth-alltools-linux-arm7-1.6.7-ab5646c5.tar.gz`
+`tar -zxvf geth-...`
+`cd geth..`
+`sudo cp geth /usr/local/bin`
+
+### Run Geth in Rinkeby test nertwork
+`screen`
+`geth --networkid=4 --fast --rinkeby --rpc --rpcapi db,eth,net,web3,personal`
+
+* CTRL+A then "d" to detach and leave the process running in the background
+* To recover the terminal:
+`  screen -r <pid> to recover`
+
+### Create an account in Rinkeby test nertwork
+1. You have to have first geth running in Rinkeby network
+2. Go to geth rinkeby folder and run geth with attach file
+`cd .ethereum/rinkeby`
+`geth attach geth.ipc`
+`Welcome to the Geth JavaScript console!`
+`instance: Geth/v1.6.7-stable-ab5646c5/linux-arm/go1.8.3`
+`modules: admin:1.0 clique:1.0 debug:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0`
+
+3. Check accounts
+`> eth.accounts`
+`[]`
+4. Create an account
+`personal.newAccount("somepasswordhere")`
+`"0xa47e8dad30b9f876e03578a78cab588acd8f92ff`"
+`eth.coinbase`
+`0xa47e8dad30b9f876e03578a78cab588acd8f92ff`
+5. Check the balance
+`eth.getBalance(eth.coinbase)`
+
+
 
 
 ### Install nodejs npm and truffle
