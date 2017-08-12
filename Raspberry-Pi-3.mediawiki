@@ -1,6 +1,7 @@
 # Flash Raspbian Jessie Lite in to a SD Card
 
 * From windows
+
 1. Download and Install [Etcher](https://etcher.io/).
 2. Download Raspbian Jessie Lite from [here](https://downloads.raspberrypi.org/raspbian_lite_latest)
 3. Connect an SD card reader with the SD card inside.
@@ -11,9 +12,8 @@
 * From linux
 1. Download the image, open a console and write
 
-    `
+    
     $ wget https://downloads.raspberrypi.org/raspbian_lite_latest
-    `
 
 2. Flash the image to the sd card
 
