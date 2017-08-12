@@ -9,7 +9,8 @@
 6. Review your selections and click 'Flash!' to begin writing data to the SD card.
 
 * From linux
-1. Download the immage
+1. Download the image
+
 `$ wget https://downloads.raspberrypi.org/raspbian_lite_latest`
 
 
