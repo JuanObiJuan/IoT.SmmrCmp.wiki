@@ -90,13 +90,16 @@ Copy the address of the gist, e.g. https://gist.github.com/JuanObiJuan/2a533585b
 
 Choose an option from the dropdown which corresponds to how much Ether you need and how frequently (requesting more Ether will take longer between requests). I requested 3 ETH in 8 hours. Don't worry, you'll get your ETH in seconds, but you can't request again for another 8 hours. This is to prevent spammers from swamping the network by overpowering it with mining power and then out-spending everyone else.
 
+6. Wait a bit and check again the balance
+> eth.getBalance(eth.coinbase)
+3000000000000000000
 
 ### Install nodejs npm and truffle
 $ curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 $ sudo apt install nodejs
 $ sudo npm install -g truffle
 
-### Deploy and build an Dapp
+### Deploy and build a Contract with Truffle
 mkdir Proj
 cd Proj
 truffle init
@@ -123,8 +126,12 @@ truffle init
 ```}```
 
 ### stop and run geth with your account unlocked
-`geth --networkid=4 --fast --rinkeby --rpc --rpcapi db,eth,net,web3,personal --unlock="0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"`
-
+1. screen -r Pid to recover your last console
+2. CTRL+C to stop geth if it was running
+3. Start geth with your account unlocked
+``geth --networkid=4 --fast --rinkeby --rpc --rpcapi db,eth,net,web3,personal --unlock="0xa47e8dad30b9f876e03578a78cab588acd8f92ff"``
+4. Insert your password
+5. CTRL+A and then d to detach process from console
 
 ### Truffle project. Create a contract
 mkdir myProject
@@ -162,7 +169,26 @@ vim SmartToken.js
     ```}```
 ```}```
 
+cd ..
+rm -rf /migrations/1_initial_migrations.js
+truffle compile
+truffle migrate --reset
 
-now check again the console
-> eth.getBalance(eth.coinbase)
-3000000000000000000
+Running migration: 2_deploy_contracts.js
+  Deploying SmartToken...
+  ... 0x10208312c899fe8d5e89fd5f4f91e6dcb9bc7794dd8f9a7b033efef516675a0f
+  SmartToken: 0x05f007857e62b3beafc4254b984c752268b03cb2
+Saving artifacts...
+
+
+$ truffle console
+truffle(development)> SmartToken.address
+'0x05f007857e62b3beafc4254b984c752268b03cb2'
+
+truffle(development)> JSON.stringify(SmartToken.abi)
+'[{"constant":false,"inputs":[{"name":"recipient","type":"address"},{"name":"value","type":"uint256"}],"name":"depositToken","outputs":[{"name":"success","type":"bool"}],"payab
+le":false,"type":"function"},{"constant":true,"inputs":[{"name":"recipient","type":"address"}],"name":"getTokens","outputs":[{"name":"value","type":"uint256"}],"payable":false,
+"type":"function"},{"constant":false,"inputs":[{"name":"recipient","type":"address"},{"name":"value","type":"uint256"}],"name":"withdrawToken","outputs":[{"name":"success","typ
+e":"bool"}],"payable":false,"type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"name":"status","type":"uint256"}],"name":"OnStatusChanged","type":"event"},{"anony
+mous":false,"inputs":[{"indexed":true,"name":"_from","type":"address"},{"indexed":false,"name":"_value","type":"uint256"}],"name":"OnValueChanged","type":"event"}]'
+
