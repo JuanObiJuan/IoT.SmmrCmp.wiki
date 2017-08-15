@@ -1,6 +1,12 @@
 # To run the listener App
 You need to have running geth with your account unblocked
 
+```
+$ geth --networkid=4 --fast --rinkeby --rpc --rpcapi db,eth,net,web3,personal --unlock="0xa47e8dad30b9f876e03578a78cab588acd8f92ff"
+[...]
+Unlocking acount...
+Passphrase:<yourpasswordhere>
+```
 
 ```
 var i2c = require('./node_modules/i2c-bus/i2c-bus');
