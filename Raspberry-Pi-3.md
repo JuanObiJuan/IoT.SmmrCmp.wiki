@@ -86,6 +86,8 @@ Because Kovan and Rinkeby both use Proof-of-Authority (clique) to grant ETH, you
 
 Go to http://gist.github.com and create a gist, pasting a single line into it which is your Rinkeby address. Mine looks like this.
 
+
+
 Copy the address of the gist, e.g. https://gist.github.com/JuanObiJuan/2a533585bf6851d808311627a274b0ed Go to the Crypto Faucet section of https://www.rinkeby.io/ and paste it into the blank.
 
 Choose an option from the dropdown which corresponds to how much Ether you need and how frequently (requesting more Ether will take longer between requests). I requested 3 ETH in 8 hours. Don't worry, you'll get your ETH in seconds, but you can't request again for another 8 hours. This is to prevent spammers from swamping the network by overpowering it with mining power and then out-spending everyone else.
@@ -192,3 +194,8 @@ le":false,"type":"function"},{"constant":true,"inputs":[{"name":"recipient","typ
 e":"bool"}],"payable":false,"type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"name":"status","type":"uint256"}],"name":"OnStatusChanged","type":"event"},{"anony
 mous":false,"inputs":[{"indexed":true,"name":"_from","type":"address"},{"indexed":false,"name":"_value","type":"uint256"}],"name":"OnValueChanged","type":"event"}]'
 
+
+
+To run an app that liten a contract and trigger grove board
+npm install node-grovepi
+npm install web3@0.19
