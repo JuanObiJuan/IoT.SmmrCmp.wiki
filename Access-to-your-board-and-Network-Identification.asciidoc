@@ -1,7 +1,10 @@
-# Host name
-The hostname of your board it would be PIXX for Raspberry or HIXX for HiKey, where the number is the id of your board
+# Host name and IP
+The hostname of your board it would be PIXX for Raspberry or HIXX for HiKey, where the number is the id of your board.
+You can find your id number and the IP Address printed in the sticker on your board.
 
-#Check mac addresses
+In case you need some help here you have some
+
+# Check mac addresses
 For the wireless interface
 ```
 $ ifconfig | grep "wlan"
@@ -13,7 +16,7 @@ $ ifconfig | grep "eth"
 eth0      Link encap:Ethernet  HWaddr b8:27:eb:c4:56:61
 ```
 
-If you connect to SSID: you always are going to have the IP indicated in the sticker
+By default, you should be connected If you are connected to the wireless SSID: Summercamp_2.4,  you always are going to have the IP indicated in the sticker
 To check your IP
 ```
 $ ifconfig
