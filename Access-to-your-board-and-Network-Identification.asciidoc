@@ -58,7 +58,7 @@ ff02::1         ip6-allnodes
 ff02::2         ip6-allrouters
 
 127.0.1.1       PI01
-´´´
+```
 
 press :w:q to save and quit vim
 
@@ -66,11 +66,14 @@ press :w:q to save and quit vim
 sudo vim /etc/hostname
 ```
 And put there the same hostname
-´´´
+
+```
 PI01
-´´´
+```
+
 Just execute changes and reboot
-´´´
+
+```
 sudo /etc/init.d/hostname.sh
 sudo reboot
-´´´
+```
