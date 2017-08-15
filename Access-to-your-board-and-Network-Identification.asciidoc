@@ -45,11 +45,14 @@ wlan0     Link encap:Ethernet  HWaddr b8:27:eb:91:03:34
 ```
 
 In case you need to change your hostname
+
 ´´´
 $ sudo vim /etc/hosts
 27.0.0.1       localhost
 ´´´
+
 And change the last line to your hostname
+
 ´´´
 ::1             localhost ip6-localhost ip6-loopback
 ff02::1         ip6-allnodes
@@ -57,6 +60,7 @@ ff02::2         ip6-allrouters
 
 127.0.1.1       PI01
 ´´´
+
 press :w:q to save and quit vim
 
 ```
