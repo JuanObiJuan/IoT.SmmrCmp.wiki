@@ -1,0 +1,73 @@
+# Host name
+The hostname of your board it would be PIXX for Raspberry or HIXX for HiKey, where the number is the id of your board
+
+#Check mac addresses
+For the wireless interface
+```
+$ ifconfig | grep "wlan"
+wlan0     Link encap:Ethernet  HWaddr b8:27:eb:91:03:34
+```
+For the wireless interface
+```
+$ ifconfig | grep "eth"
+eth0      Link encap:Ethernet  HWaddr b8:27:eb:c4:56:61
+```
+
+If you connect to SSID: you always are going to have the IP indicated in the sticker
+To check your IP
+```
+$ ifconfig
+eth0      Link encap:Ethernet  HWaddr b8:27:eb:c4:56:61
+          inet6 addr: fe80::25e9:5403:ffaa:c84/64 Scope:Link
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+wlan0     Link encap:Ethernet  HWaddr b8:27:eb:91:03:34
+          inet addr:192.168.1.4  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::d4a7:ddd5:5880:1f89/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:11461 errors:0 dropped:4684 overruns:0 frame:0
+          TX packets:4378 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:1618323 (1.5 MiB)  TX bytes:777882 (759.6 KiB)
+```
+
+In case you need to change your hostname
+´´´
+$ sudo vim /etc/hosts
+27.0.0.1       localhost
+´´´
+And change the last line to your hostname
+´´´
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+
+127.0.1.1       PI01
+´´´
+press :w:q to save and quit vim
+
+```
+sudo vim /etc/hostname
+```
+And put there the same hostname
+´´´
+PI01
+´´´
+Just execute changes and reboot
+´´´
+sudo /etc/init.d/hostname.sh
+sudo reboot
+´´´
