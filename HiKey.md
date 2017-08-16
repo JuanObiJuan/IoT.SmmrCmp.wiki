@@ -49,16 +49,16 @@ Warning!! Never ever make sudo apt-get upgrade!!
 
 Change with the right day month and hour
 ```
-$ sudo dpkg-reconfigure tzdata (UI to select time region)
+$ sudo dpkg-reconfigure tzdata
 $ hwclock --set --date "8/4/2017 23:10:45"
 $ sudo apt-get install ntp
 $ sudo dpkg-reconfigure ntp
 $ ntpq -p
 ```
-If everything is fine, last command should show the online servers connected to update the clock
+If everything went fine, last command should show the online servers connected to update the clock
 And then isntall and enable ssh
 ```
-$ sudo apt.get install ssh
+$ sudo apt-get install ssh
 $ sudo systemctl enable ssh
 $ sudo systemctl start ssh
 ```
