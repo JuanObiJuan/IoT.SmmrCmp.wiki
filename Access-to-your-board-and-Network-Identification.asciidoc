@@ -2,10 +2,10 @@
 The hostname of your board it would be PIXX for Raspberry or HIXX for HiKey, where the number is the id of your board.
 You can find your id number and the IP Address printed in the sticker on your board.
 
-In case you need some help here you have some
+In case you need some help here you have something
 
 # Check mac addresses
-For the wireless interface
+Depends on your distribution but normally you can use ifconfig for the wireless interface
 ```
 $ ifconfig | grep "wlan"
 wlan0     Link encap:Ethernet  HWaddr b8:27:eb:91:03:34
@@ -15,6 +15,7 @@ For the wireless interface
 $ ifconfig | grep "eth"
 eth0      Link encap:Ethernet  HWaddr b8:27:eb:c4:56:61
 ```
+
 
 By default, you should be connected If you are connected to the wireless SSID: Summercamp_2.4,  you always are going to have the IP indicated in the sticker
 To check your IP
@@ -46,14 +47,19 @@ wlan0     Link encap:Ethernet  HWaddr b8:27:eb:91:03:34
           collisions:0 txqueuelen:1000
           RX bytes:1618323 (1.5 MiB)  TX bytes:777882 (759.6 KiB)
 ```
+or depending of your distribution use the command ip
+```
+ip -a
+```
 
+# Hostname
 In case you need to change your hostname
 
 ```
 $ sudo vim /etc/hosts
 ```
-
-And change the last line to your hostname
+Press "i" to enter in edit mode
+And then change the last line to your hostname
 
 ```
 ::1             localhost ip6-localhost ip6-loopback
@@ -62,16 +68,14 @@ ff02::2         ip6-allrouters
 
 127.0.1.1       PI01
 ```
-
-press :w:q to save and quit vim
-
+Press escape to exit edit mode and then press :w, intro and :q to save and quit vim
 ```
 sudo vim /etc/hostname
 ```
 And put there the same hostname
 
 ```
-PI01
+PI01 or HI06 ...
 ```
 
 Just execute changes and reboot
