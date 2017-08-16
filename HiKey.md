@@ -55,11 +55,60 @@ $ sudo apt-get install ntp
 $ sudo dpkg-reconfigure ntp
 $ ntpq -p
 ```
-This should show the online servers connected to update the clock
+If everything is fine, last command should show the online servers connected to update the clock
 And then isntall and enable ssh
 ```
-$sudo apt.get install ssh
-$sudo systemctl enable ssh
-$sudo systemctl start ssh
+$ sudo apt.get install ssh
+$ sudo systemctl enable ssh
+$ sudo systemctl start ssh
 ```
 You should be able to access ssh now
+
+# Still to verify and simplify
+```
+___gpio libs___
+sudo apt-get install libsoc-dev
+sudo apt-get install libmraa-dev libupm-dev
+
+__fix __
+https://github.com/jackmitch/libsoc/blob/master/contrib/board_files/hikey.conf
+
+______________libsoc________________
+sudo apt-get install python-dev
+sudo apt-get install build-essential, autoconf, libtool-bin and pkg-config, automake
+git clone https://github.com/jackmitch/libsoc.git
+cd libsoc
+autoreconf -i
+./configure -enable-python -disable-debug -enable-board=hikey
+
+
+___________BT__________-
+sudo apt-get install Bluetooth
+sudo service bluetooth status
+sudo hcitool dev
+sudo apt-get install joystick
+
+
+
+
+sudo apt-get install python-pip bluetooth libbluetooth-dev bluez-tools bluez
+sudo pip install pybluez bluetooth
+
+
+
+
+_______________GPIO__________________
+git clone https://github.com/96boards/96BoardsGPIO.git
+cd 96BoardsGPIO
+
+en lib/gpio.c
+change 
+  gpio *g = libsoc_gpio_request(gpio_id, LS_SHARED);
+for
+  gpio *g = libsoc_gpio_request(gpio_id, LS_GPIO_SHARED);
+
+./autogen.sh && ./configure
+make && sudo make install
+
+sudo ldconfig
+```
