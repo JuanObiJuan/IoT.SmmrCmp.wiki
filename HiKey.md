@@ -36,13 +36,13 @@ $ sudo fastboot flash system hikey-rootfs-debian-jessie-alip-20160629-120.emmc.i
 # Set Wireless connection
 The simples way is using the console UI guide and connected using the uart
 ```
-HiKey $ nmtui
+$ nmtui
 ```
 
 # Enable ssh
 To make ssh work we need also set on time the clock
 ```
-HiKey $ sudo apt-get update
+$ sudo apt-get update
 ```
 
 Warning!! Never ever make sudo apt-get upgrade!!
