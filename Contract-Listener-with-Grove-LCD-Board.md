@@ -1,13 +1,26 @@
 # To run the listener App
-You need to have running geth with your account unblocked
-
+* You need to have already installed node, geth and screen (look here)
+* Then create a node default project and install web3 and onoff
 ```
+mkdir contractListener
+cd contractListener
+node init
+npm install web3@0.20 npm install onoff 
+```
+* Start geth with your account unblocked
+```
+$ screen
 $ geth --networkid=4 --fast --rinkeby --rpc --rpcapi db,eth,net,web3,personal --unlock="0xa47e8dad30b9f876e03578a78cab588acd8f92ff"
 [...]
 Unlocking acount...
 Passphrase:<yourpasswordhere>
 ```
-
+* Then CTRL+A and then D to detach the process from the console
+* Then edit the file
+```
+$ vim contractListener.js
+```
+* And put there this code
 ```
 var i2c = require('./node_modules/i2c-bus/i2c-bus');
 var sleep = require('./node_modules/sleep/');
@@ -135,5 +148,10 @@ lcdText = 'Tokens: \n'+token;
  i2c1.closeSync();
 
 }
+```
+
+* Run the app
+```
+$ node contractListener.js
 ```
 
