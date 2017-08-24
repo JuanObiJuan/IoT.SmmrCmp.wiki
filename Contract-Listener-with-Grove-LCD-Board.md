@@ -1,11 +1,11 @@
 # To run the listener App
 * You need to have already installed node, geth with an valid account and screen ([here](https://github.com/JuanObiJuan/IoT.SmmrCmp/wiki/Raspberry-Pi-3))
-* Then create a node default project and install web3 and onoff
+* Then create a node default project and install web3 and node-grovepi
 ```
 mkdir contractListener
 cd contractListener
 node init
-npm install web3@0.20 npm install onoff 
+npm install web3@0.20 npm install onoff node-grovepi
 ```
 * Start geth with your account unblocked
 ```
