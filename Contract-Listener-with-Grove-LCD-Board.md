@@ -1,5 +1,5 @@
 # To run the listener App
-* You need to have already installed node, geth and screen (look here)
+* You need to have already installed node, geth with an valid account and screen ([here](https://github.com/JuanObiJuan/IoT.SmmrCmp/wiki/Raspberry-Pi-3))
 * Then create a node default project and install web3 and onoff
 ```
 mkdir contractListener
