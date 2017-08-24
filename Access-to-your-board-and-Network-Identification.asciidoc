@@ -53,8 +53,11 @@ ip -a
 ```
 
 # Hostname
-In case you need to change your hostname
-
+In case you need to change your hostname you can execute
+```
+$ sudo raspi-config
+```
+or you can edit some files manually (here we use vim but you can use the text editor of your choice)
 ```
 $ sudo vim /etc/hosts
 ```
@@ -66,7 +69,7 @@ And then change the last line to your hostname
 ff02::1         ip6-allnodes
 ff02::2         ip6-allrouters
 
-127.0.1.1       PI01
+127.0.1.1       MYHOSTNAME
 ```
 Press escape to exit edit mode and then press :w, intro and :q to save and quit vim
 ```
@@ -75,7 +78,7 @@ sudo vim /etc/hostname
 And put there the same hostname
 
 ```
-PI01 or HI06 ...
+MYHOSTNAME
 ```
 
 Just execute changes and reboot
