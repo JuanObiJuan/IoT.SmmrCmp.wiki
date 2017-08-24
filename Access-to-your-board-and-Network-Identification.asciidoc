@@ -1,8 +1,7 @@
 # Host name and IP
 The hostname of your board it would be PIXX for Raspberry or HIXX for HiKey, where the number is the id of your board.
-You can find your id number and the IP Address printed in the sticker on your board.
-
-In case you need some help here you have something
+You can find your id number and the IP Address printed in the sticker on your board. The DHCP server in the router will always assign to the board the same IP (based on the board's mac). To avoid network collisions we need also to have different hostnames. All the boards are already configured with a hostname based in the ID. In case you use another O.S. image you will need to change your hostname. 
+In case you need some help here you have some useful recipes
 
 # Check mac addresses
 Depends on your distribution but normally you can use ifconfig for the wireless interface
@@ -16,8 +15,6 @@ $ ifconfig | grep "eth"
 eth0      Link encap:Ethernet  HWaddr b8:27:eb:c4:56:61
 ```
 
-
-By default, you should be connected If you are connected to the wireless SSID: Summercamp_2.4,  you always are going to have the IP indicated in the sticker
 To check your IP
 ```
 $ ifconfig
@@ -57,7 +54,7 @@ In case you need to change your hostname you can execute
 ```
 $ sudo raspi-config
 ```
-or you can edit some files manually (here we use vim but you can use the text editor of your choice)
+... or you can edit some files manually (here we use vim but you can use the text editor of your choice)
 ```
 $ sudo vim /etc/hosts
 ```
