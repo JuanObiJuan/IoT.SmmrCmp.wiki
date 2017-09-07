@@ -85,6 +85,7 @@ autoreconf -i
 ```
 
 # Install bluetooth
+```
 sudo apt-get install Bluetooth
 sudo service bluetooth status
 sudo hcitool dev
@@ -99,7 +100,7 @@ git clone https://github.com/96boards/96BoardsGPIO.git
 cd 96BoardsGPIO
 ```
 
-- Edir lib/gpio.c and change:
+- Edit lib/gpio.c and change:
 ``` 
   gpio *g = libsoc_gpio_request(gpio_id, LS_SHARED);
 ```
